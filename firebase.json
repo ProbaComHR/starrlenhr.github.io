@@ -2,6 +2,10 @@
   "hosting": {
     "site": "starrlen",
     "public": "www",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/kontakt", "destination": "/hr/contact/", "type": 301 },
+      { "source": "/kontakt/", "destination": "/hr/contact/", "type": 301 }
+    ]
   }
 }

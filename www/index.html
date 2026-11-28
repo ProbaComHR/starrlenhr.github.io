@@ -1,59 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starrlen</title>
-<style>
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: #062b1e;
-    color: #d4af37;
-    font-family: Roboto, Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
+<link rel="canonical" href="https://www.starrlen.com/">
+<link rel="alternate" hreflang="hr" href="https://www.starrlen.com/hr/">
+<link rel="alternate" hreflang="x-default" href="https://www.starrlen.com/">
+<link rel="stylesheet" href="/assets/style.css">
+<noscript><meta http-equiv="refresh" content="0; url=/hr/"></noscript>
+<script>
+(function () {
+  // Dodavanjem jezika (npr. "en") otvara se i njegova mapa; ovdje samo proširiti popis.
+  var SUPPORTED = ["hr"];
+  var DEFAULT = "hr";
+  var lang = DEFAULT;
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved && SUPPORTED.indexOf(saved) !== -1) {
+    lang = saved;
+  } else {
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).toLowerCase().split("-")[0];
+      if (SUPPORTED.indexOf(code) !== -1) { lang = code; break; }
+    }
   }
-  header { padding: 40px 16px 0; }
-  h1 { margin: 0; font-size: 3rem; letter-spacing: 2px; }
-  main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .sign {
-    width: min(86vw, 420px);
-    background: #d4af37;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-  }
-  .stripes {
-    height: 30px;
-    background: repeating-linear-gradient(-45deg, #062b1e 0 15px, #d4af37 15px 30px);
-  }
-  .sign h2 {
-    margin: 0;
-    padding: 30px 16px;
-    color: #062b1e;
-    font-size: 2.1rem;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-</style>
+  location.replace("/" + lang + "/");
+})();
+</script>
 </head>
 <body>
 <header>
   <h1>Starrlen</h1>
 </header>
 <main>
-  <div class="sign" role="img" aria-label="Under construction">
-    <div class="stripes"></div>
-    <h2>Under<br>construction</h2>
-    <div class="stripes"></div>
-  </div>
+  <p><a href="/hr/" style="color:inherit">Hrvatski</a></p>
 </main>
 </body>
 </html>
