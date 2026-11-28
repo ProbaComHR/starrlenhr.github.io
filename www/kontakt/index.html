@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Starrlen</title>
+<meta name="description" content="Kontaktirajte Starrlen: pitanja, prijedlozi ili problem s aplikacijom.">
+<style>
+  :root {
+    --bg: #062b1e;      /* ista pozadina kao na početnoj */
+    --gold: #d4af37;    /* zlatna iz aplikacije i početne */
+    --text: #f1e6b9;    /* unos teksta u poljima */
+    --error: #e57373;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--gold);
+    font-family: Roboto, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  header { padding: 40px 16px 0; }
+  h1 { margin: 0; font-size: 3rem; letter-spacing: 2px; font-weight: 500; }
+  header a { color: inherit; text-decoration: none; }
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  .card { width: 100%; max-width: 360px; }
+  .lead { margin: 0 0 28px; font-size: 1rem; line-height: 1.5; color: var(--text); opacity: .9; }
+
+  /* Polje kao u aplikaciji: zlatni okvir, oznaka usječena u okvir */
+  .field { position: relative; margin: 0 0 20px; text-align: left; }
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    font: 400 16px/24px Roboto, Arial, sans-serif;
+    padding: 14px 16px;
+    outline: none;
+    caret-color: var(--gold);
+  }
+  .field input { height: 56px; }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field label {
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    padding: 0 4px;
+    background: var(--bg);
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 24px;
+    pointer-events: none;
+    transition: transform .15s ease, font-size .15s ease;
+    transform-origin: left top;
+  }
+  .field input:focus + label,
+  .field textarea:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-26px);
+    font-size: 12px;
+  }
+  .field input:focus,
+  .field textarea:focus { box-shadow: 0 0 0 1px var(--gold); }
+  .field.invalid input,
+  .field.invalid textarea { border-color: var(--error); box-shadow: none; }
+  .field.invalid label { color: var(--error); }
+  .hint { display: none; margin: 4px 16px 0; font-size: 12px; color: var(--error); }
+  .field.invalid .hint { display: block; }
+
+  /* Gumb kao u aplikaciji: zlatni, zaobljen, velika slova */
+  .btn {
+    display: block;
+    margin: 28px auto 0;
+    min-width: 138px;
+    height: 40px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--gold);
+    color: var(--bg);
+    font: 500 14px/20px Roboto, Arial, sans-serif;
+    letter-spacing: .1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+
+  .status { min-height: 1.5em; margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .status.error { color: var(--error); }
+
+  /* Zamka za botove: ljudima nevidljivo polje */
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .back { display: inline-block; margin-top: 32px; color: var(--gold); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/">Starrlen</a></h1>
+</header>
+<main>
+  <div class="card">
+    <p class="lead">Pitanje, prijedlog ili problem s aplikacijom? Javite nam se.</p>
+
+    <form id="kontakt" novalidate>
+      <div class="field" id="f-ime">
+        <input type="text" id="ime" name="ime" placeholder=" " autocomplete="name" maxlength="80" required>
+        <label for="ime">Ime</label>
+        <div class="hint">Upišite ime.</div>
+      </div>
+
+      <div class="field" id="f-email">
+        <input type="email" id="email" name="email" placeholder=" " autocomplete="email" maxlength="120" required>
+        <label for="email">E-mail</label>
+        <div class="hint">Upišite ispravnu e-mail adresu.</div>
+      </div>
+
+      <div class="field" id="f-poruka">
+        <textarea id="poruka" name="poruka" placeholder=" " maxlength="2000" required></textarea>
+        <label for="poruka">Poruka</label>
+        <div class="hint">Napišite poruku.</div>
+      </div>
+
+      <div class="trap" aria-hidden="true">
+        <label>Ostavite prazno <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <button class="btn" type="submit" id="posalji">Pošalji</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <a class="back" href="/">← Početna</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  // Kad se podigne servis za primanje poruka, ovdje upisati njegov URL.
+  // Dok je prazno, gumb otvara korisnikovu mail aplikaciju s već napisanom porukom za info@starrlen.com.
+  var ENDPOINT = "https://kontakt.arlena-numerolog.workers.dev";
+  var KONTAKT_EMAIL = "info@starrlen.com";
+
+  var form = document.getElementById("kontakt");
+  var btn = document.getElementById("posalji");
+  var status = document.getElementById("status");
+
+  function setStatus(text, isError) {
+    status.textContent = text;
+    status.className = "status" + (isError ? " error" : "");
+  }
+
+  function check(id, ok) {
+    document.getElementById("f-" + id).classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  function validate() {
+    var ime = form.ime.value.trim();
+    var email = form.email.value.trim();
+    var poruka = form.poruka.value.trim();
+    var okIme = check("ime", ime.length > 0);
+    var okMail = check("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    var okPor = check("poruka", poruka.length > 0);
+    return okIme && okMail && okPor;
+  }
+
+  ["ime", "email", "poruka"].forEach(function (id) {
+    form[id].addEventListener("input", function () {
+      document.getElementById("f-" + id).classList.remove("invalid");
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    setStatus("", false);
+    if (form.web.value) { return; }          // zamka za botove
+    if (!validate()) { return; }
+
+    var data = {
+      ime: form.ime.value.trim(),
+      email: form.email.value.trim(),
+      poruka: form.poruka.value.trim()
+    };
+
+    if (!ENDPOINT) {
+      var subject = "Upit s weba: " + data.ime;
+      var body = data.poruka + "\n\n--\n" + data.ime + "\n" + data.email;
+      window.location.href = "mailto:" + KONTAKT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      setStatus("Otvara se vaša mail aplikacija. Poruku samo pošaljite.", false);
+      return;
+    }
+
+    btn.disabled = true;
+    setStatus("Šaljem…", false);
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) { throw new Error("HTTP " + r.status); }
+      form.reset();
+      setStatus("Hvala! Poruka je poslana, odgovorit ćemo vam što prije.", false);
+    }).catch(function () {
+      setStatus("Slanje nije uspjelo. Pokušajte ponovno ili pišite na " + KONTAKT_EMAIL + ".", true);
+    }).then(function () {
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
