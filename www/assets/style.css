@@ -1,0 +1,21 @@
+/* Zajednička osnova za sve stranice i jezike */
+:root {
+  --bg: #062b1e;      /* pozadina, ista kao u aplikaciji */
+  --gold: #d4af37;    /* zlatna iz aplikacije */
+  --text: #f1e6b9;    /* tekst u poljima */
+  --error: #e57373;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--gold);
+  font-family: Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+header { padding: 40px 16px 0; }
+header a { color: inherit; text-decoration: none; }
+h1 { margin: 0; font-size: 3rem; letter-spacing: 2px; }
+main { flex: 1; }

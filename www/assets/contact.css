@@ -1,0 +1,82 @@
+/* Stil kontakt forme (dijele ga svi jezici) */
+body { min-height: 100vh; }
+h1 { font-weight: 500; }
+main { display: flex; justify-content: center; padding: 24px 16px 48px; }
+  .card { width: 100%; max-width: 360px; }
+  .lead { margin: 0 0 28px; font-size: 1rem; line-height: 1.5; color: var(--text); opacity: .9; }
+
+  /* Polje kao u aplikaciji: zlatni okvir, oznaka usječena u okvir */
+  .field { position: relative; margin: 0 0 20px; text-align: left; }
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    font: 400 16px/24px Roboto, Arial, sans-serif;
+    padding: 14px 16px;
+    outline: none;
+    caret-color: var(--gold);
+  }
+  .field input { height: 56px; }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field label {
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    padding: 0 4px;
+    background: var(--bg);
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 24px;
+    pointer-events: none;
+    transition: transform .15s ease, font-size .15s ease;
+    transform-origin: left top;
+  }
+  .field input:focus + label,
+  .field textarea:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-26px);
+    font-size: 12px;
+  }
+  .field input:focus,
+  .field textarea:focus { box-shadow: 0 0 0 1px var(--gold); }
+  .field.invalid input,
+  .field.invalid textarea { border-color: var(--error); box-shadow: none; }
+  .field.invalid label { color: var(--error); }
+  .hint { display: none; margin: 4px 16px 0; font-size: 12px; color: var(--error); }
+  .field.invalid .hint { display: block; }
+
+  /* Gumb kao u aplikaciji: zlatni, zaobljen, velika slova */
+  .btn {
+    display: block;
+    margin: 28px auto 0;
+    min-width: 138px;
+    height: 40px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--gold);
+    color: var(--bg);
+    font: 500 14px/20px Roboto, Arial, sans-serif;
+    letter-spacing: .1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+
+  .status { min-height: 1.5em; margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .status.error { color: var(--error); }
+
+  /* Zamka za botove: ljudima nevidljivo polje */
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .back { display: inline-block; margin-top: 32px; color: var(--gold); font-size: 14px; }
+
+  /* Cloudflare Turnstile */
+  .cf-turnstile { display: flex; justify-content: center; margin: 0 0 20px; min-height: 65px; }
