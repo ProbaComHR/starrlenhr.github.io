@@ -8,6 +8,7 @@
 <meta name="description" content="Kontaktirajte Starrlen: pitanja, prijedlozi ili problem s aplikacijom.">
 <link rel="stylesheet" href="/assets/style.css?v=20261221">
 <link rel="stylesheet" href="/assets/contact.css?v=20261221">
+<style>.privacy-note{margin:14px 0 0;color:var(--text);font-size:.9rem;line-height:1.5}.privacy-note a{color:var(--gold);text-decoration:underline}.legal-footer{max-width:760px;margin:24px auto 40px;padding:14px 18px;text-align:center;color:var(--text);font-size:.9rem}.legal-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}.legal-footer a{color:var(--gold);text-decoration:underline}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 </head>
@@ -45,13 +46,14 @@
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXZdslF6ms4y1ds" data-theme="dark" data-language="hr"></div>
 
       <button class="btn" type="submit" id="posalji">Pošalji</button>
+      <p class="privacy-note">Podatke iz obrasca obrađujemo kako je opisano u <a href="/hr/privacy/">Politici privatnosti</a>.</p>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
 
     <a class="back" href="/hr/">← Početna</a>
   </div>
 </main>
-
+<footer class="legal-footer"><nav aria-label="Pravne i kontaktne poveznice"><a href="/hr/contact/">Kontakt</a><a href="/hr/privacy/">Politika privatnosti</a><a href="/hr/delete-account/">Brisanje računa</a></nav></footer>
 <script>
 (function () {
   // Adresa Cloudflare Workera koji prima poruke i šalje ih na info@starrlen.com.
